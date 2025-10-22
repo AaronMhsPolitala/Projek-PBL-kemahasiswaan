@@ -40,7 +40,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::delete('/calon-anggota/{id}', [AdminAnggotaController::class, 'destroy'])->name('calon-anggota.destroy');
 
-    Route::get('aspirasi', function () { return view('admin.aspirasi.index'); })->name('aspirasi.index');
+    Route::get('aspirasi/print', [AdminAspirasiController::class, 'printPdf'])->name('aspirasi.printPdf');
+    Route::resource('aspirasi', AdminAspirasiController::class)->only(['index', 'show', 'destroy']);
 });
 
 Route::prefix('pengurus')->name('pengurus.')->group(function () {
@@ -63,7 +64,8 @@ Route::prefix('pengurus')->name('pengurus.')->group(function () {
 
   Route::delete('/calon-anggota/{id}', [AnggotaController::class, 'destroy'])->name('calon-anggota.destroy');
 
-  Route::get('aspirasi', function () { return view('pengurus.aspirasi.index'); })->name('aspirasi.index');
+  Route::get('aspirasi/print', [AspirasiController::class, 'printPdf'])->name('aspirasi.printPdf');
+  Route::resource('aspirasi', AspirasiController::class)->only(['index', 'show', 'destroy']);
 
 });
 
@@ -75,6 +77,9 @@ Route::prefix('user')->name('user.')->group(function () {
     Route::view('/pendaftaran', 'user.pendaftaran')->name('pendaftaran');
     Route::post('/pendaftaran', [UserPendaftaranController::class, 'store'])->name('pendaftaran.store');
     Route::get('/prestasi', [UserPrestasiController::class, 'index'])->name('prestasi');
+
+    Route::view('/aspirasi', 'user.aspirasi')->name('aspirasi');
+    Route::post('/aspirasi', [AspirasiUserController::class, 'store'])->name('aspirasi.store');
 
 
     Route::view('/aspirasi', 'user.aspirasi')->name('aspirasi');
