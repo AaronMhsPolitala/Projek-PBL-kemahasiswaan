@@ -15,6 +15,5 @@ class DashboardController extends Controller
         $aspirasiCount = Aspirasi::count();
 
         return view('pengurus.index', compact('beritaCount', 'aspirasiCount'));
-        return view('pengurus.index', compact('beritaCount', 'aspirasiCount'));
     }
 }
